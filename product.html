@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Detalle de Producto - Viciosas Lencería</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e8306e",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211116",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Newsreader', serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+    </style>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body class="bg-background-light text-slate-900 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden pb-24">
+    <div class="sticky top-0 z-50 flex items-center bg-background-light/80 backdrop-blur-md p-4 justify-between">
+        <a href="index.html" class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h2 class="text-lg font-display font-semibold flex-1 text-center">Detalle</h2>
+        <a href="cart.html" class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors relative">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-primary text-white text-[9px] rounded-full size-3.5 flex items-center justify-center font-bold hidden">0</span>
+        </a>
+    </div>
+
+    <div class="relative w-full aspect-[3/4] overflow-hidden bg-slate-200">
+        <img id="product-image" class="h-full w-full object-cover" src="" alt="Product Image">
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+            <div class="size-1.5 rounded-full bg-primary"></div>
+        </div>
+        <button class="absolute top-4 right-4 size-12 flex items-center justify-center bg-white/90 backdrop-blur rounded-full text-primary shadow-sm" onclick="window.app.showToast('Añadido a favoritos')">
+            <span class="material-symbols-outlined">favorite</span>
+        </button>
+    </div>
+
+    <div class="px-6 pt-8">
+        <h1 id="product-title" class="text-primary text-4xl font-display font-medium leading-tight">Cargando...</h1>
+        <p id="product-price" class="text-red-700 text-xl font-display mt-2 font-semibold"></p>
+        <p id="product-desc" class="mt-4 text-slate-600 leading-relaxed font-display text-lg"></p>
+    </div>
+
+    <div class="px-6 mt-8">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-semibold uppercase tracking-widest text-xs">Seleccionar Talla</h3>
+            <button class="text-primary text-xs font-semibold underline underline-offset-4">Guía de Tallas</button>
+        </div>
+        <div class="flex gap-3" id="size-selector">
+            <button class="size-btn flex-1 h-12 flex items-center justify-center rounded-full border-2 border-primary bg-primary/5 text-primary font-bold" data-size="S">S</button>
+            <button class="size-btn flex-1 h-12 flex items-center justify-center rounded-full border border-slate-200 text-slate-500 font-bold" data-size="M">M</button>
+            <button class="size-btn flex-1 h-12 flex items-center justify-center rounded-full border border-slate-200 text-slate-500 font-bold" data-size="L">L</button>
+        </div>
+    </div>
+
+    <div class="mt-10 border-t border-slate-100 px-6">
+        <div class="py-5 border-b border-slate-100 flex justify-between items-center group cursor-pointer" onclick="window.app.showToast('Mostrando detalles...')">
+            <span class="font-display text-lg">Detalles y Composición</span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-background-light/90 backdrop-blur-xl border-t border-slate-100 p-4 pb-8 flex items-center gap-4 z-40">
+        <button id="add-to-cart-btn" class="w-full h-14 bg-primary text-white rounded-full font-display text-lg font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center justify-center gap-2">
+            Añadir a la Bolsa
+        </button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        let selectedSize = 'S';
+
+        const product = window.db.getProductById(productId);
+
+        if (!product) {
+            document.getElementById('product-title').textContent = "Producto no encontrado";
+            return;
+        }
+
+        document.getElementById('product-title').textContent = product.name;
+        document.getElementById('product-price').textContent = window.db.formatMoney(product.price);
+        document.getElementById('product-desc').textContent = product.description;
+        document.getElementById('product-image').src = product.image;
+
+        // Size selector logic
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.size-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-primary', 'bg-primary/5', 'text-primary');
+                    b.classList.add('border', 'border-slate-200', 'text-slate-500');
+                });
+
+                const target = e.target;
+                target.classList.remove('border', 'border-slate-200', 'text-slate-500');
+                target.classList.add('border-2', 'border-primary', 'bg-primary/5', 'text-primary');
+
+                selectedSize = target.getAttribute('data-size');
+            });
+        });
+
+        // Add to cart
+        document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+            window.app.addToCart(product.id, 1, selectedSize);
+        });
+
+        window.app.updateCartBadge();
+    });
+</script>
+</body>
+</html>

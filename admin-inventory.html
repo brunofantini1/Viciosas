@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gestión de Inventario Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec135b",
+                        "background-light": "#f8f6f6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style> body { font-family: 'Manrope', sans-serif; min-height: max(884px, 100dvh); } </style>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body class="bg-background-light text-slate-900 min-h-screen flex flex-col pb-24">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-primary/10">
+        <div class="flex items-center justify-between px-4 py-4">
+            <div class="flex items-center gap-3">
+                <a href="admin-dashboard.html" class="material-symbols-outlined text-primary text-2xl">arrow_back</a>
+                <h1 class="text-xl font-extrabold tracking-tight">Inventario</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="p-2 rounded-full hover:bg-primary/10 transition-colors">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+            </div>
+        </div>
+        <div class="flex border-b border-primary/5 px-4 overflow-x-auto no-scrollbar">
+            <a class="flex-none pb-3 pt-2 border-b-2 border-primary text-primary font-bold text-sm px-4" href="#">Todos</a>
+            <a class="flex-none pb-3 pt-2 border-b-2 border-transparent text-slate-500 font-medium text-sm px-4" href="#">En Stock</a>
+            <a class="flex-none pb-3 pt-2 border-b-2 border-transparent text-slate-500 font-medium text-sm px-4" href="#">Bajo Stock</a>
+            <a class="flex-none pb-3 pt-2 border-b-2 border-transparent text-slate-500 font-medium text-sm px-4" href="#">Agotados</a>
+        </div>
+    </header>
+
+    <main id="inventory-list" class="flex-1 px-4 py-6 space-y-4">
+        <!-- Products injected via JS -->
+    </main>
+
+    <button onclick="window.app.showToast('Funcionalidad de añadir producto no disponible');" class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center transition-transform active:scale-95 z-20">
+        <span class="material-symbols-outlined text-3xl">add</span>
+    </button>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/5 px-6 pb-6 pt-3 z-30 flex justify-between items-center">
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="admin-dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Inicio</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="admin-orders.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Pedidos</span>
+        </a>
+        <a class="relative -top-6 flex flex-col items-center justify-center size-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 border-4 border-white" href="admin-link-generator.html">
+            <span class="material-symbols-outlined text-[30px]">add</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-primary" href="admin-inventory.html">
+            <span class="material-symbols-outlined fill-1">inventory_2</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Stock</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="admin-settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Ajustes</span>
+        </a>
+    </nav>
+
+<script>
+    function renderInventory() {
+        const products = window.db.getProducts();
+        const container = document.getElementById('inventory-list');
+
+        container.innerHTML = products.map(product => {
+            let stockBadge = '';
+            let stockClass = '';
+
+            if (product.stock === 0) {
+                stockBadge = '<span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Agotado</span>';
+                stockClass = 'bg-slate-400';
+            } else if (product.stock <= 3) {
+                stockBadge = '<span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Bajo Stock</span>';
+                stockClass = 'bg-amber-500';
+            } else {
+                stockBadge = '<span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Disponible</span>';
+                stockClass = 'bg-primary';
+            }
+
+            return `
+            <div class="bg-white p-3 rounded-xl shadow-sm border border-primary/5 flex gap-4 items-center">
+                <div class="relative group">
+                    <div class="w-20 h-20 bg-primary/5 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover"/>
+                    </div>
+                    <div class="absolute -top-1 -right-1 ${stockClass} text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">${product.stock}</div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold text-base truncate">${product.name}</h3>
+                    <p class="text-xs text-slate-500 mb-1">SKU: ${product.id} • ${product.color}</p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-primary">${window.db.formatMoney(product.price)}</span>
+                        ${stockBadge}
+                    </div>
+                    <div class="flex gap-1 mt-2">
+                        <span class="text-[10px] border border-slate-200 px-1.5 rounded">S</span>
+                        <span class="text-[10px] border border-slate-200 px-1.5 rounded">M</span>
+                        <span class="text-[10px] border border-slate-200 px-1.5 rounded opacity-40">L</span>
+                    </div>
+                </div>
+                <button onclick="updateStock('${product.id}')" class="p-2 text-slate-400 hover:text-primary">
+                    <span class="material-symbols-outlined">edit</span>
+                </button>
+            </div>
+            `;
+        }).join('');
+    }
+
+    function updateStock(id) {
+        const amount = prompt("Nuevo stock para " + id + ":");
+        if (amount !== null && !isNaN(amount)) {
+            const products = window.db.getProducts();
+            const product = products.find(p => p.id === id);
+            if(product) {
+                product.stock = parseInt(amount, 10);
+                window.db.saveProducts(products);
+                renderInventory();
+                window.app.showToast('Stock actualizado');
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderInventory);
+</script>
+</body>
+</html>

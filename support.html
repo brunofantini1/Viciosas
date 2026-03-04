@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Soporte - Viciosas Lingerie</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b3194c",
+                        "background-light": "#f8f6f6",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans', sans-serif; -webkit-tap-highlight-color: transparent; min-height: max(884px, 100dvh); }
+        .serif-text { font-family: 'Noto Serif', serif; }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900">
+<div class="relative flex min-h-screen w-full flex-col bg-white overflow-x-hidden max-w-[430px] mx-auto shadow-2xl">
+    <div class="flex items-center bg-white px-4 py-6 justify-between sticky top-0 z-10">
+        <a href="index.html" class="text-primary flex size-10 shrink-0 items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+        </a>
+        <h2 class="serif-text text-primary text-xl font-light tracking-widest flex-1 text-center pr-10 uppercase">Soporte</h2>
+    </div>
+
+    <main class="flex-1 px-6 pb-24">
+        <div class="pt-8 pb-10">
+            <h1 class="serif-text text-primary text-4xl font-light leading-tight">Estamos para <br/>ayudarte</h1>
+            <p class="text-primary/60 text-sm mt-4 font-light tracking-wide uppercase">Atención Exclusiva</p>
+        </div>
+
+        <form class="space-y-8" onsubmit="event.preventDefault(); alert('Mensaje enviado. Nos pondremos en contacto pronto.');">
+            <div class="relative border-b border-primary/20 focus-within:border-primary transition-colors duration-300">
+                <label class="block text-[10px] uppercase tracking-widest text-primary/50 mb-1 serif-text">Nombre completo</label>
+                <input required class="w-full bg-transparent border-none p-0 pb-2 text-slate-900 focus:ring-0 placeholder:text-slate-300 font-light" placeholder="Escribe tu nombre" type="text"/>
+            </div>
+            <div class="relative border-b border-primary/20 focus-within:border-primary transition-colors duration-300">
+                <label class="block text-[10px] uppercase tracking-widest text-primary/50 mb-1 serif-text">Correo electrónico</label>
+                <input required class="w-full bg-transparent border-none p-0 pb-2 text-slate-900 focus:ring-0 placeholder:text-slate-300 font-light" placeholder="ejemplo@viciosas.com" type="email"/>
+            </div>
+            <div class="relative border-b border-primary/20 focus-within:border-primary transition-colors duration-300">
+                <label class="block text-[10px] uppercase tracking-widest text-primary/50 mb-1 serif-text">Mensaje</label>
+                <textarea required class="w-full bg-transparent border-none p-0 pb-2 text-slate-900 focus:ring-0 placeholder:text-slate-300 font-light resize-none min-h-[100px]" placeholder="¿Cómo podemos asistirte hoy?"></textarea>
+            </div>
+            <button class="w-full bg-primary text-white py-4 rounded-none uppercase tracking-[0.2em] text-sm font-medium hover:bg-primary/90 transition-all" type="submit">
+                Enviar Consulta
+            </button>
+        </form>
+
+        <div class="mt-16 space-y-10">
+            <div>
+                <h3 class="serif-text text-primary text-lg font-light italic mb-4">Atención Directa</h3>
+                <div class="space-y-4">
+                    <a class="flex items-center gap-4 group" href="https://wa.me/contact">
+                        <div class="size-10 rounded-full bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-xl">chat</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-tighter text-slate-400">WhatsApp Concierge</p>
+                            <p class="text-sm font-light">+34 600 000 000</p>
+                        </div>
+                    </a>
+                    <a class="flex items-center gap-4 group" href="mailto:support@viciosas.store">
+                        <div class="size-10 rounded-full bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-xl">mail</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-tighter text-slate-400">Email de Soporte</p>
+                            <p class="text-sm font-light">support@viciosas.store</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-8 pt-6 border-t border-primary/10">
+                <a class="text-primary/40 hover:text-primary transition-colors" href="terms.html">
+                    <span class="material-symbols-outlined text-2xl">description</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto flex gap-2 border-t border-primary/5 bg-white/95 backdrop-blur-md px-4 pb-6 pt-3 z-20">
+        <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary/40" href="index.html">
+            <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">home</span></div>
+            <p class="text-[10px] font-medium leading-normal tracking-widest uppercase">Inicio</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary/40" href="cart.html">
+            <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">shopping_bag</span></div>
+            <p class="text-[10px] font-medium leading-normal tracking-widest uppercase">Bolsa</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary/40" href="customer-orders.html">
+            <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined">favorite</span></div>
+            <p class="text-[10px] font-medium leading-normal tracking-widest uppercase">Deseos</p>
+        </a>
+        <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+            <div class="flex h-8 items-center justify-center"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">support_agent</span></div>
+            <p class="text-[10px] font-medium leading-normal tracking-widest uppercase">Soporte</p>
+        </a>
+    </div>
+</div>
+</body>
+</html>
