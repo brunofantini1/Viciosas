@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Historial de Mis Pedidos - Viciosas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b3194c",
+                        "accent-red": "#e63946",
+                        "background-light": "#f8f6f6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Cormorant Garamond", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            min-height: 100dvh;
+            background-color: #fff;
+        }
+        .status-badge {
+            @apply text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-full;
+        }
+        .status-link {
+            @apply bg-primary/10 text-primary;
+        }
+        .status-pending {
+            @apply bg-slate-100 text-slate-500;
+        }
+        .status-confirmed {
+            @apply bg-red-50 text-primary;
+        }
+        .status-cancelled {
+            @apply bg-slate-100 text-slate-400;
+        }
+    </style>
+    <style> body { min-height: max(884px, 100dvh); } </style>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body class="font-display text-slate-900 antialiased">
+<div class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-50">
+    <div class="flex items-center p-4 justify-between max-w-md mx-auto">
+        <a href="index.html" class="flex size-10 items-center justify-center rounded-full hover:bg-slate-50 transition-colors">
+            <span class="material-symbols-outlined text-slate-900">arrow_back_ios_new</span>
+        </a>
+        <h1 class="font-serif text-2xl text-slate-900 font-medium italic">Mis Pedidos</h1>
+        <div class="size-10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary">history</span>
+        </div>
+    </div>
+</div>
+
+<main class="max-w-md mx-auto px-4 pt-6 pb-32">
+    <p class="text-slate-400 font-light text-sm mb-8 text-center italic">Gestiona tus pedidos y verifica su estado actual.</p>
+
+    <div id="orders-container" class="space-y-6">
+        <!-- Orders injected here -->
+    </div>
+</main>
+
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-2xl border-t border-slate-100 px-4 pt-4 pb-8 z-40">
+    <div class="max-w-md mx-auto">
+        <div class="flex gap-2">
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <p class="text-[9px] font-semibold uppercase tracking-widest">Inicio</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="cart.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <p class="text-[9px] font-semibold uppercase tracking-widest">Bolsa</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="customer-orders.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">history</span>
+                <p class="text-[9px] font-bold uppercase tracking-widest">Pedidos</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+                <span class="material-symbols-outlined">person</span>
+                <p class="text-[9px] font-bold uppercase tracking-widest">Perfil</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const orders = window.db.getOrders();
+        const container = document.getElementById('orders-container');
+
+        if (orders.length === 0) {
+            container.innerHTML = `<div class="text-center py-20 text-slate-400">Aún no tienes pedidos.</div>`;
+            return;
+        }
+
+        const renderItems = (items) => {
+            return items.map(item => {
+                const product = window.db.getProductById(item.productId);
+                if (!product) return '';
+                return `
+                <div class="flex items-center gap-3">
+                    <div class="size-12 rounded-lg bg-white border border-slate-100 bg-cover bg-center" style="background-image: url('${product.image}');"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold text-slate-800">${product.name}</p>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Talla ${item.size} · ${item.quantity} ud.</p>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        };
+
+        const renderImagesAvatars = (items) => {
+            return items.slice(0, 3).map(item => {
+                const product = window.db.getProductById(item.productId);
+                if (!product) return '';
+                return `<div class="size-10 rounded-full border-2 border-white bg-slate-100 bg-cover bg-center shadow-sm" style="background-image: url('${product.image}');"></div>`;
+            }).join('') + (items.length > 3 ? `<div class="size-10 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold shadow-sm">+${items.length-3}</div>` : '');
+        };
+
+        const getStatusClass = (status) => {
+            if (status === 'Link Generado') return 'status-link';
+            if (status === 'Confirmado') return 'status-confirmed';
+            if (status === 'Cancelado') return 'status-cancelled';
+            return 'status-pending';
+        };
+
+        // Render first order open, others collapsed
+        let html = '';
+        orders.forEach((order, index) => {
+            if (index === 0) {
+                html += `
+                <div class="border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden animate-fade-in">
+                    <div class="p-5 border-b border-slate-50">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-tighter font-bold mb-1">${order.date}</p>
+                                <p class="font-mono text-sm font-semibold text-slate-800">${order.id}</p>
+                            </div>
+                            <span class="status-badge ${getStatusClass(order.status)}">${order.status}</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <p class="font-serif text-2xl text-primary font-bold">${window.db.formatMoney(order.total)}</p>
+                            <div class="flex -space-x-3">
+                                ${renderImagesAvatars(order.items)}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50/50 p-5 space-y-4">
+                        <div class="space-y-3">
+                            ${renderItems(order.items)}
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <button onclick="window.app.showToast('Enlace Copiado');" class="flex items-center justify-center gap-2 bg-primary text-white text-xs font-bold py-3 rounded-xl active:scale-[0.98] transition-all">
+                                <span class="material-symbols-outlined text-sm">content_copy</span>
+                                Copiar Enlace
+                            </button>
+                            <button class="flex items-center justify-center gap-2 bg-accent-red text-white text-xs font-bold py-3 rounded-xl active:scale-[0.98] transition-all" onclick="window.open('https://wa.me/?text=Hola%20tengo%20una%20duda%20sobre%20el%20pedido%20${order.id}')">
+                                <span class="material-symbols-outlined text-sm">chat</span>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            } else {
+                html += `
+                <div class="border border-slate-100 rounded-2xl bg-white shadow-sm p-5 flex items-center justify-between animate-fade-in" style="animation-delay: ${index * 100}ms;">
+                    <div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <p class="text-[10px] text-slate-400 uppercase tracking-tighter font-bold">${order.date}</p>
+                            <span class="status-badge ${getStatusClass(order.status)}">${order.status}</span>
+                        </div>
+                        <p class="font-mono text-xs text-slate-500 mb-2">${order.id}</p>
+                        <p class="font-serif text-xl text-slate-900 font-bold">${window.db.formatMoney(order.total)}</p>
+                    </div>
+                    <button class="size-10 flex items-center justify-center rounded-full bg-slate-50 text-slate-400" onclick="window.app.showToast('Funcionalidad de expandir en desarrollo')">
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                </div>
+                `;
+            }
+        });
+
+        container.innerHTML = html;
+        window.app.updateCartBadge();
+    });
+</script>
+</body>
+</html>

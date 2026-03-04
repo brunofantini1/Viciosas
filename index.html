@@ -1,33 +1,156 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viciosas</title>
-    <style>
-        body, html {
-            height: 100%;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffffff;
-            font-family: sans-serif;
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Catálogo - Viciosas Lencería</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-pink": "#e85d75",
+                        "brand-red": "#d61f43",
+                        "brand-light": "#ffffff",
+                        "brand-gray": "#717171"
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    }
+                },
+            },
         }
-        .logo-container {
-            text-align: center;
-            max-width: 90%;
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-light text-slate-800 antialiased font-sans;
+                min-height: 100dvh;
+            }
         }
-        .logo-container img {
-            max-width: 100%;
-            height: auto;
-            max-height: 80vh;
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'wght' 200;
         }
     </style>
+    <style>
+        body { min-height: max(884px, 100dvh); }
+    </style>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
 </head>
-<body>
-    <div class="logo-container">
-        <img src="logo.png" alt="Viciosas Logo">
+<body class="bg-white">
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-50">
+    <div class="flex items-center justify-between px-6 py-5">
+        <button class="flex items-center justify-center">
+            <span class="material-symbols-outlined text-slate-400">menu</span>
+        </button>
+        <div class="flex flex-col items-center">
+            <h1 class="text-brand-pink text-xl font-light tracking-[0.4em] uppercase">Viciosas</h1>
+        </div>
+        <div class="flex items-center gap-5">
+            <button class="flex items-center justify-center">
+                <span class="material-symbols-outlined text-slate-400">search</span>
+            </button>
+            <a href="cart.html" class="flex items-center justify-center relative">
+                <span class="material-symbols-outlined text-brand-red">shopping_bag</span>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-red text-white text-[9px] rounded-full size-3.5 flex items-center justify-center font-bold hidden">0</span>
+            </a>
+        </div>
     </div>
+</header>
+<main class="pb-32">
+    <section class="relative h-[65vh] w-full bg-white overflow-hidden mb-12">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuP0XCvWpN8hq3H5or5mSKfOqqkMq9ZRRFIOazcneXPPab17oSg9RKRJBIuXutGPkRwbPgRSKMbpzjPmccdY4WP5VCY0Tgl0x50p1rJSHLuijBwWI5U-UXNHbIImpAQNqr1vUEekgKYiOslQmXC-zZevxrvU_UUhv54afH8oP8TQxcshH4sj-emvsYt9oFIcm2iyVW9P1Imbujs5VqwaSyIJQQooMDmCjpcv45ws46Ql1Bc9RGeZ0CgyS1T_24kXt8YF2n3e53Jg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white/40 to-transparent"></div>
+        <div class="absolute bottom-12 left-0 right-0 px-8 text-center">
+            <span class="uppercase tracking-[0.4em] text-[10px] mb-3 block text-brand-pink font-medium">Nueva Colección</span>
+            <h2 class="serif-heading font-serif text-3xl italic text-slate-900 mb-8 font-light">Elegancia Minimalista</h2>
+            <button class="border border-brand-pink text-brand-pink px-10 py-3 text-[11px] font-medium tracking-[0.2em] uppercase transition-all hover:bg-brand-pink hover:text-white">
+                Ver Todo
+            </button>
+        </div>
+    </section>
+
+    <div class="flex gap-8 px-8 mb-16 overflow-x-auto no-scrollbar items-center">
+        <button class="shrink-0 text-brand-red text-[11px] font-medium tracking-widest uppercase border-b border-brand-red pb-1">Todos</button>
+        <button class="shrink-0 text-brand-gray text-[11px] font-medium tracking-widest uppercase pb-1">Bodys</button>
+        <button class="shrink-0 text-brand-gray text-[11px] font-medium tracking-widest uppercase pb-1">Conjuntos</button>
+        <button class="shrink-0 text-brand-gray text-[11px] font-medium tracking-widest uppercase pb-1">Seda</button>
+    </div>
+
+    <section id="catalog-grid" class="px-6 grid grid-cols-2 gap-x-8 gap-y-16">
+        <!-- Products will be injected here via JS -->
+    </section>
+</main>
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-t border-slate-50 px-8 pb-8 pt-4 flex items-center justify-between">
+    <a class="flex flex-col items-center gap-1.5 text-brand-red" href="index.html">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">home</span>
+        <span class="text-[9px] font-semibold tracking-widest uppercase">Inicio</span>
+    </a>
+    <a class="flex flex-col items-center gap-1.5 text-slate-400" href="index.html">
+        <span class="material-symbols-outlined text-xl">grid_view</span>
+        <span class="text-[9px] font-medium tracking-widest uppercase">Catálogo</span>
+    </a>
+    <a class="flex flex-col items-center gap-1.5 text-slate-400" href="#">
+        <span class="material-symbols-outlined text-xl">favorite</span>
+        <span class="text-[9px] font-medium tracking-widest uppercase">Deseos</span>
+    </a>
+    <a class="flex flex-col items-center gap-1.5 text-slate-400" href="#">
+        <span class="material-symbols-outlined text-xl">person</span>
+        <span class="text-[9px] font-medium tracking-widest uppercase">Perfil</span>
+    </a>
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('catalog-grid');
+        const products = window.db.getProducts();
+
+        grid.innerHTML = products.map((product, index) => {
+            // Apply special layout styles based on index to mimic original design grid variations
+            let gridClasses = "group flex flex-col";
+            if (index === 0) {
+                gridClasses = "group flex flex-col col-span-2"; // First product is full width
+            } else if (index % 2 === 0) {
+                gridClasses = "group flex flex-col pt-12"; // Offset some items
+            }
+
+            return `
+            <div class="${gridClasses}">
+                <a href="product.html?id=${product.id}" class="aspect-[3/4] overflow-hidden bg-slate-50 mb-4 relative block ${index === 0 ? 'aspect-[2/3]' : ''}">
+                    <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="${product.image}" alt="${product.name}" />
+                    <button class="absolute top-3 right-3 text-brand-red z-10" onclick="event.preventDefault(); window.app.showToast('Añadido a deseos')">
+                        <span class="material-symbols-outlined text-lg">favorite</span>
+                    </button>
+                </a>
+                <div class="${index === 0 ? 'flex justify-between items-start' : ''}">
+                    <div>
+                        <h3 class="font-serif ${index === 0 ? 'text-xl' : 'text-base'} font-light text-slate-800">${product.name}</h3>
+                        <p class="${index === 0 ? 'text-[12px] tracking-wider' : 'text-xs'} text-brand-gray mt-1">${product.category}</p>
+                    </div>
+                    <div class="${index === 0 ? 'text-right' : ''}">
+                        <p class="${index === 0 ? 'text-sm' : 'text-xs'} font-light text-slate-900 mt-1">${window.db.formatMoney(product.price)}</p>
+                        <button onclick="window.app.addToCart('${product.id}')" class="mt-2 text-[10px] text-brand-pink font-medium tracking-widest uppercase ${index === 0 ? 'border-b border-brand-pink/30 pb-0.5' : ''}">Añadir</button>
+                    </div>
+                </div>
+            </div>
+            `;
+        }).join('');
+
+        window.app.updateCartBadge();
+    });
+</script>
 </body>
 </html>

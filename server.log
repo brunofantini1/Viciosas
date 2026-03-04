@@ -1,0 +1,10 @@
+127.0.0.1 - - [04/Mar/2026 23:01:15] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:27] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:27] "GET /js/db.js HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:27] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:29] "GET /product.html?id=LNC-001 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:29] "GET /cart.html HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:31] "GET /customer-orders.html HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:31] "GET /admin-dashboard.html HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:31] "GET /logo.png HTTP/1.1" 200 -
+127.0.0.1 - - [04/Mar/2026 23:02:31] "GET /admin-link-generator.html HTTP/1.1" 200 -

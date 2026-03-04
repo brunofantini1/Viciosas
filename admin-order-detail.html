@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Detalle de Pedido Admin - Viciosas Lingerie</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b3194c",
+                        "background-light": "#f8f6f6",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style> body { font-family: 'Noto Sans', sans-serif; min-height: max(884px, 100dvh); } </style>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body class="bg-background-light font-sans text-slate-900">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light overflow-x-hidden max-w-md mx-auto shadow-2xl pb-10">
+    <div class="flex items-center bg-white p-4 pb-2 justify-between sticky top-0 z-10 border-b border-primary/10">
+        <a href="admin-orders.html" class="text-primary flex size-12 shrink-0 items-center justify-start">
+            <span class="material-symbols-outlined cursor-pointer">arrow_back_ios</span>
+        </a>
+        <h2 class="text-slate-900 text-lg font-display font-bold leading-tight tracking-tight flex-1 text-center">Detalle de Pedido</h2>
+        <div class="flex w-12 items-center justify-end">
+            <button class="flex items-center justify-center rounded-lg h-12 bg-transparent text-primary">
+                <span class="material-symbols-outlined">more_horiz</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex p-6 @container bg-white border-b border-primary/5">
+        <div class="flex w-full flex-col gap-4 items-center">
+            <div class="flex gap-4 flex-col items-center">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-32 w-32 ring-4 ring-primary/10" style="background-image: url('logo.png');"></div>
+                <div class="flex flex-col items-center justify-center">
+                    <p id="customer-name" class="text-slate-900 text-2xl font-display font-bold leading-tight tracking-tight text-center">Cargando...</p>
+                    <p id="order-id" class="text-primary font-medium text-sm mt-1"></p>
+                    <p id="order-date" class="text-slate-500 text-xs mt-1 uppercase tracking-widest font-semibold"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-4 py-4 flex gap-3">
+        <button onclick="window.app.showToast('Abriendo WhatsApp...')" class="flex-1 bg-primary text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-xl">chat</span>
+            WhatsApp
+        </button>
+        <button onclick="window.app.showToast('Enlace copiado al portapapeles')" class="flex-1 bg-white text-primary border border-primary/20 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-xl">share</span>
+            Link
+        </button>
+    </div>
+
+    <div class="px-4 py-2">
+        <div class="bg-primary/5 rounded-xl p-4 border border-primary/10">
+            <h3 class="text-primary text-xs font-bold uppercase tracking-wider mb-3">Estado del Pedido</h3>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span id="status-dot" class="size-3 rounded-full animate-pulse bg-amber-400"></span>
+                    <span id="current-status" class="font-bold text-slate-800">Cargando...</span>
+                </div>
+                <select id="status-select" class="bg-white border-none rounded-lg text-sm font-semibold text-primary focus:ring-primary py-1 px-3">
+                    <option value="" disabled selected>Cambiar estado</option>
+                    <option value="Link Generado">Link Generado</option>
+                    <option value="Venta Cerrada">Venta Cerrada</option>
+                    <option value="Pago Pendiente">Pago Pendiente</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="text-slate-900 text-lg font-display font-bold leading-tight px-4 pb-2 pt-6">Productos en el enlace</h3>
+    <div id="order-items" class="space-y-1">
+        <!-- Products injected via JS -->
+    </div>
+
+    <div class="p-6 mt-4 mb-10">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-primary/5">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-slate-500 font-medium">Subtotal</span>
+                <span id="subtotal" class="text-slate-800"></span>
+            </div>
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-slate-500 font-medium">Envío sugerido</span>
+                <span class="text-slate-800">Gratis</span>
+            </div>
+            <div class="h-px bg-primary/10 w-full mb-4"></div>
+            <div class="flex justify-between items-center">
+                <span class="text-slate-900 text-xl font-display font-bold">Total Link</span>
+                <span id="total" class="text-primary text-2xl font-display font-bold"></span>
+            </div>
+        </div>
+
+        <button id="close-sale-btn" class="w-full mt-6 py-4 bg-slate-900 text-white font-bold rounded-xl active:scale-[0.98] transition-all">
+            Cerrar Venta Manualmente
+        </button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id');
+
+        if (!orderId) {
+            document.body.innerHTML = "<h1 class='text-center mt-20 text-xl'>Pedido no encontrado</h1>";
+            return;
+        }
+
+        const orders = window.db.getOrders();
+        const order = orders.find(o => o.id === orderId);
+
+        if (!order) {
+            document.body.innerHTML = "<h1 class='text-center mt-20 text-xl'>Pedido no encontrado</h1>";
+            return;
+        }
+
+        document.getElementById('customer-name').textContent = order.customerName;
+        document.getElementById('order-id').textContent = 'ID Enlace: ' + order.id;
+        document.getElementById('order-date').textContent = order.date;
+        document.getElementById('current-status').textContent = order.status;
+
+        const statusDot = document.getElementById('status-dot');
+        if (order.status === 'Venta Cerrada' || order.status === 'Confirmado') statusDot.className = 'size-3 rounded-full bg-emerald-500';
+        else if (order.status === 'Cancelado') statusDot.className = 'size-3 rounded-full bg-slate-400';
+        else statusDot.className = 'size-3 rounded-full bg-amber-400 animate-pulse';
+
+        const itemsContainer = document.getElementById('order-items');
+        itemsContainer.innerHTML = order.items.map(item => {
+            const product = window.db.getProductById(item.productId);
+            if(!product) return '';
+            return `
+            <div class="flex items-center gap-4 bg-white px-4 min-h-[88px] py-3 justify-between border-b border-primary/5">
+                <div class="flex items-center gap-4">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 border border-primary/10" style="background-image: url('${product.image}');"></div>
+                    <div class="flex flex-col justify-center">
+                        <p class="text-slate-900 text-base font-display font-bold line-clamp-1">${product.name}</p>
+                        <p class="text-slate-500 text-sm font-normal">Talla: ${item.size} | Cantidad: ${item.quantity}</p>
+                    </div>
+                </div>
+                <div class="shrink-0 text-right">
+                    <p class="text-primary text-lg font-display font-bold">${window.db.formatMoney(product.price * item.quantity)}</p>
+                </div>
+            </div>`;
+        }).join('');
+
+        const formattedTotal = window.db.formatMoney(order.total);
+        document.getElementById('subtotal').textContent = formattedTotal;
+        document.getElementById('total').textContent = formattedTotal;
+
+        // Change status logic
+        document.getElementById('status-select').addEventListener('change', (e) => {
+            const newStatus = e.target.value;
+            order.status = newStatus;
+            window.db.saveOrders(orders);
+            window.app.showToast('Estado actualizado a ' + newStatus);
+            setTimeout(() => window.location.reload(), 1000);
+        });
+
+        document.getElementById('close-sale-btn').addEventListener('click', () => {
+            order.status = 'Venta Cerrada';
+            window.db.saveOrders(orders);
+            window.app.showToast('Venta cerrada exitosamente');
+            setTimeout(() => window.location.reload(), 1000);
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Bases y Condiciones - Viciosas Lingerie</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b3194c",
+                        "background-light": "#f8f6f6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style> body { min-height: max(884px, 100dvh); } </style>
+</head>
+<body class="bg-background-light font-display text-slate-900 min-h-screen flex flex-col">
+<div class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-primary/10">
+    <div class="flex items-center p-4 justify-between max-w-md mx-auto">
+        <a href="support.html" class="text-primary flex size-10 items-center justify-center rounded-full hover:bg-primary/5 transition-colors">
+            <span class="material-symbols-outlined">arrow_back_ios_new</span>
+        </a>
+        <h1 class="text-slate-900 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10 uppercase tracking-[0.1em]">Términos</h1>
+    </div>
+</div>
+
+<main class="flex-1 w-full max-w-md mx-auto bg-white">
+    <div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden min-h-[260px] relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7Z_sU_l0OhCDRm6JdEInfcdQMwQ85PjR0yRC0NpBXnxnXlMZaW5DINMFtamy6wt1ZKN3pZVaTq9bTQ70OcQx6lmcD0PS96dwbl1rW41OhpYb4uOBp3jdHV8exLv1bogm36UcvwfQ6ksN5wlzIhDETTEE8ykouArOsXi1ow8h4jucOHPgl4iuupTC3USUgRiMiZZkOct5w_GhyowZ_KfvOtsHCRWNWjtVe_HZlTpVk1lBryB_fumB1xGrxWChTK_E5g4Ki9kTYLQ');">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div class="relative p-6">
+            <span class="text-primary bg-white/90 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-2 inline-block">Legal</span>
+            <h2 class="text-white text-3xl font-extrabold leading-tight">Bases y Condiciones</h2>
+        </div>
+    </div>
+
+    <div class="px-6 py-8 space-y-10">
+        <section>
+            <p class="text-slate-600 text-sm leading-relaxed mb-8 italic">
+                Última actualización: Hoy. Estos términos rigen el uso de nuestra boutique digital y la adquisición de piezas de lencería de Viciosas.
+            </p>
+            <div class="space-y-12">
+                <div class="group">
+                    <div class="flex items-baseline gap-4 mb-3">
+                        <span class="text-primary font-bold text-lg opacity-50 group-hover:opacity-100 transition-opacity">01.</span>
+                        <h3 class="text-primary text-xl font-bold uppercase tracking-wider">Propiedad Intelectual</h3>
+                    </div>
+                    <div class="pl-10">
+                        <p class="text-slate-800 text-base font-light leading-relaxed">Todos los diseños, fotografías, logotipos y textos presentados en esta plataforma son propiedad exclusiva de la marca. Queda estrictamente prohibida la reproducción total o parcial sin autorización expresa por escrito.</p>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <div class="flex items-baseline gap-4 mb-3">
+                        <span class="text-primary font-bold text-lg opacity-50 group-hover:opacity-100 transition-opacity">02.</span>
+                        <h3 class="text-primary text-xl font-bold uppercase tracking-wider">Privacidad de Datos</h3>
+                    </div>
+                    <div class="pl-10">
+                        <p class="text-slate-800 text-base font-light leading-relaxed">Su privacidad es primordial. Los datos personales recolectados se utilizan únicamente para procesar pedidos y mejorar su experiencia de compra. No compartimos información con terceros sin su consentimiento explícito, garantizando el estándar más alto de seguridad SSL.</p>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <div class="flex items-baseline gap-4 mb-3">
+                        <span class="text-primary font-bold text-lg opacity-50 group-hover:opacity-100 transition-opacity">03.</span>
+                        <h3 class="text-primary text-xl font-bold uppercase tracking-wider">Condiciones de Venta</h3>
+                    </div>
+                    <div class="pl-10">
+                        <p class="text-slate-800 text-base font-light leading-relaxed">Las piezas son confeccionadas bajo estrictos estándares de calidad. Debido a la naturaleza íntima de nuestros productos, no se aceptan devoluciones una vez roto el sello de seguridad del empaque original, salvo defectos de fabricación comprobados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="py-10 border-t border-primary/10">
+            <button onclick="window.location.href='index.html'" class="w-full bg-primary text-white py-4 px-6 rounded-lg font-bold uppercase tracking-widest hover:bg-primary/90 active:scale-95 transition-all shadow-lg shadow-primary/20">
+                Acepto los términos
+            </button>
+            <p class="text-center text-slate-400 text-[10px] mt-6 leading-tight">Al continuar, confirma que ha leído y comprendido íntegramente nuestras políticas legales.</p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

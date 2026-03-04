@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gestión de Pedidos - Viciosas Lingerie</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b3194c",
+                        "background-light": "#f8f6f6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style> body { font-family: 'Manrope', sans-serif; min-height: max(884px, 100dvh); } </style>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body class="bg-background-light text-slate-900 font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-white overflow-x-hidden pb-24">
+    <div class="flex items-center bg-white p-4 pb-2 justify-between sticky top-0 z-10 border-b border-primary/5">
+        <a href="admin-dashboard.html" class="text-primary flex size-12 shrink-0 items-center">
+            <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </a>
+        <h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Gestión de Pedidos</h2>
+        <div class="flex w-12 items-center justify-end">
+            <button class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-primary/5 text-primary">
+                <span class="material-symbols-outlined text-2xl">search</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white border-b border-primary/10">
+        <div class="flex px-4 gap-8 overflow-x-auto no-scrollbar">
+            <a class="flex flex-col items-center justify-center border-b-[2px] border-primary text-primary pb-3 pt-4 whitespace-nowrap" href="#">
+                <p class="text-sm font-bold tracking-wide">Todos</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[2px] border-transparent text-slate-400 pb-3 pt-4 whitespace-nowrap" href="#">
+                <p class="text-sm font-bold tracking-wide">Activos</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[2px] border-transparent text-slate-400 pb-3 pt-4 whitespace-nowrap" href="#">
+                <p class="text-sm font-bold tracking-wide">Finalizados</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="flex gap-3 p-4 overflow-x-auto no-scrollbar bg-white">
+        <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/5 px-4 border border-primary/10">
+            <span class="text-slate-700 text-xs font-semibold">Este Mes</span>
+            <span class="material-symbols-outlined text-lg text-primary">expand_more</span>
+        </button>
+        <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/5 px-4 border border-primary/10">
+            <span class="text-slate-700 text-xs font-semibold">Confirmados</span>
+            <span class="material-symbols-outlined text-lg text-primary">expand_more</span>
+        </button>
+    </div>
+
+    <div class="flex flex-col px-4 py-2 space-y-3">
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold uppercase tracking-widest opacity-60">Pedidos Recientes</h3>
+            <span class="text-primary text-xs font-bold">Ver reporte</span>
+        </div>
+        <div id="orders-list">
+            <!-- Orders injected via JS -->
+        </div>
+    </div>
+
+    <a href="admin-link-generator.html" class="fixed right-6 bottom-24 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 z-20">
+        <span class="material-symbols-outlined">add_link</span>
+    </a>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/5 px-6 pb-6 pt-3 z-30 flex justify-between items-center">
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="admin-dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Inicio</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-primary" href="admin-orders.html">
+            <span class="material-symbols-outlined fill-1 text-[26px]">receipt_long</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Pedidos</span>
+        </a>
+        <a class="relative -top-6 flex flex-col items-center justify-center size-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 border-4 border-white" href="admin-link-generator.html">
+            <span class="material-symbols-outlined text-[30px]">add</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="admin-inventory.html">
+            <span class="material-symbols-outlined text-[26px]">inventory_2</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Stock</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="admin-settings.html">
+            <span class="material-symbols-outlined text-[26px]">settings</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Ajustes</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+    function getStatusBadge(status) {
+        if (status === 'Link Generado') return 'bg-pink-100 text-pink-600';
+        if (status === 'Confirmado' || status === 'Venta Cerrada') return 'bg-emerald-50 text-emerald-600';
+        if (status === 'Cancelado') return 'bg-slate-100 text-slate-500';
+        return 'bg-amber-100 text-amber-600'; // Pago Pendiente
+    }
+
+    function renderOrders() {
+        const orders = window.db.getOrders();
+        const container = document.getElementById('orders-list');
+
+        if (orders.length === 0) {
+            container.innerHTML = `<p class="text-center text-slate-400 py-10">No hay pedidos registrados.</p>`;
+            return;
+        }
+
+        container.innerHTML = orders.map(order => {
+            return `
+            <a href="admin-order-detail.html?id=${order.id}" class="block bg-white p-4 rounded-xl border border-primary/5 shadow-sm mb-3 hover:border-primary/30 transition-colors">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-primary/60">#${order.id}</span>
+                        <span class="text-sm font-semibold text-slate-900">${order.customerName}</span>
+                    </div>
+                    <span class="${getStatusBadge(order.status)} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">${order.status}</span>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-primary/5">
+                    <span class="text-xs text-slate-400">${order.date}</span>
+                    <span class="text-base font-extrabold text-slate-900">${window.db.formatMoney(order.total)}</span>
+                </div>
+            </a>`;
+        }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderOrders);
+</script>
+</body>
+</html>
